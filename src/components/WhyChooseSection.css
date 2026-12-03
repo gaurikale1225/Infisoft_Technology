@@ -1,0 +1,46 @@
+.why-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.85rem;
+  height: 100%;
+  position: relative;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.why-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card);
+  border-color: rgba(23, 107, 104, 0.25);
+}
+
+.why-icon-pill {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+}
+
+.why-icon-pill.teal {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.why-icon-pill.coral {
+  background: var(--color-highlight-soft);
+  color: #b74d34;
+}
+
+.why-icon-pill.mustard {
+  background: var(--color-accent-soft);
+  color: #9e7213;
+}
+
+.why-icon-pill.seafoam {
+  background: var(--color-secondary-soft);
+  color: var(--color-primary-dark);
+}

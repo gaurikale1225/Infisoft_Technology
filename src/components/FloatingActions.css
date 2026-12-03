@@ -1,0 +1,38 @@
+.floating-actions-stack {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1020;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.floating-action-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 28px -6px rgba(23, 44, 53, 0.35);
+  transition: transform var(--transition-fast), opacity var(--transition-fast),
+    background-color var(--transition-fast);
+  cursor: pointer;
+}
+
+.floating-action-btn:hover {
+  transform: translateY(-3px);
+}
+
+.floating-whatsapp-btn {
+  background-color: #1f9d55;
+  color: var(--color-white);
+  font-size: 1.3rem;
+}
+
+.floating-top-btn {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}

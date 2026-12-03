@@ -1,0 +1,50 @@
+.cta-banner {
+  position: relative;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, #135956 0%, var(--color-primary) 60%, #1c7e79 100%);
+  color: var(--color-white);
+  padding: 4.25rem 3rem;
+  overflow: hidden;
+  box-shadow: 0 28px 60px -18px rgba(23, 107, 104, 0.45);
+}
+
+.cta-shape-coral {
+  position: absolute;
+  top: -70px;
+  right: -50px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: var(--color-highlight);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.cta-shape-mustard {
+  position: absolute;
+  bottom: -90px;
+  left: -40px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.cta-arch-outline {
+  position: absolute;
+  right: 8%;
+  bottom: -30px;
+  width: 180px;
+  height: 210px;
+  border-radius: 110px 110px 0 0;
+  border: 2px solid rgba(250, 247, 240, 0.22);
+  pointer-events: none;
+}
+
+@media (max-width: 767.98px) {
+  .cta-banner {
+    padding: 3rem 1.5rem;
+  }
+}

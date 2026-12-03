@@ -9,18 +9,13 @@ export default function ServicesSection({ showViewAll = true }) {
   return (
     <section id="services" className="section-padding bg-coastal-soft">
       <div className="container">
-        <div className="row align-items-end mb-5 g-3">
+        <div className="row align-items-end mb-4 g-3">
           <div className="col-lg-8" data-aos="fade-up">
             <span className="section-eyebrow">WHAT WE DO</span>
-            <h2 className="section-heading">
+            <h2 className="section-heading mb-1">
               Complete Technology Solutions{' '}
               <span className="teal-accent">Under One Roof.</span>
             </h2>
-            <p className="section-lead mb-0">
-              From building your digital presence to automating business
-              operations, we provide technology solutions designed around your
-              goals.
-            </p>
           </div>
           {showViewAll && (
             <div className="col-lg-4 text-lg-end" data-aos="fade-up" data-aos-delay="80">
@@ -35,48 +30,42 @@ export default function ServicesSection({ showViewAll = true }) {
         <div className="row g-4">
           {SERVICES_DATA.map((service, index) => (
             <div
-              className="col-md-6 col-xl-3"
+              className="col-sm-6 col-lg-3"
               key={service.id}
               id={service.id}
               data-aos="fade-up"
-              data-aos-delay={(index % 4) * 80}
+              data-aos-delay={(index % 4) * 75}
             >
-              <article className={`service-card accent-${service.accent}`}>
-                <div className="service-card-top">
-                  <div className={`service-icon-box ${service.accent}`}>
-                    <IconMapper name={service.icon} size={24} />
-                  </div>
-                  <span className="service-number-badge">
-                    SERVICE {service.number}
+              <article className="service-card">
+                <div className="service-thumb-wrap">
+                  <img
+                    src={service.image}
+                    alt={service.imageAlt}
+                    loading="lazy"
+                    className="service-thumb-img"
+                  />
+                  <div className="service-thumb-overlay" aria-hidden="true" />
+                  <span className="service-number-pill">
+                    {service.number} · {service.badge}
                   </span>
+                  <div className={`service-floating-icon ${service.accent}`}>
+                    <IconMapper name={service.icon} size={20} />
+                  </div>
                 </div>
 
-                <h3 className="h5 fw-bold mb-2">{service.title}</h3>
-                <p className="small text-muted mb-0">{service.shortDesc}</p>
+                <div className="service-card-body">
+                  <h3 className="h6 fw-bold mb-2">{service.title}</h3>
+                  <p className="service-summary-text">{service.conciseSummary}</p>
 
-                <ul className="service-sub-list">
-                  {service.items.map((item) => (
-                    <li key={item}>
-                      <span className="service-sub-dot" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="service-card-footer d-flex align-items-center justify-content-between">
-                  <span
-                    className="small fw-medium"
-                    style={{ color: 'var(--color-muted)' }}
-                  >
-                    {service.badge}
-                  </span>
-                  <Link
-                    to={`/services#${service.id}`}
-                    className="service-explore-link"
-                    aria-label={`Learn more about ${service.title}`}
-                  >
-                    Details <ArrowRight size={15} />
-                  </Link>
+                  <div className="service-card-footer d-flex align-items-center justify-content-between">
+                    <Link
+                      to={`/services#${service.id}`}
+                      className="service-explore-link"
+                      aria-label={`Explore ${service.title}`}
+                    >
+                      Explore Service <ArrowRight size={14} />
+                    </Link>
+                  </div>
                 </div>
               </article>
             </div>
@@ -86,7 +75,7 @@ export default function ServicesSection({ showViewAll = true }) {
         {showViewAll && (
           <div className="text-center mt-5" data-aos="fade-up">
             <Link to="/services" className="btn-ivory-outline">
-              Explore Detailed Service Breakdown
+              View All Services
               <ArrowRight size={17} />
             </Link>
           </div>
